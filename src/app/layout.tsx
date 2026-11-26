@@ -18,8 +18,19 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f4f1ea",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f4f1ea" },
+    { media: "(prefers-color-scheme: dark)", color: "#12110f" },
+  ],
 };
+
+// Runs before first paint: saved choice wins, otherwise follow the system.
+const themeScript = `document.documentElement.classList.add('js');
+try {
+  var t = localStorage.getItem('theme');
+  if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.dataset.theme = t;
+} catch (e) {}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -29,10 +40,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <head>
-        {/* Hide reveal targets only when JS is there to reveal them. */}
-        <script
-          dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }}
-        />
+        {/* Hide reveal targets only when JS is there to reveal them; set the theme. */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>{children}</body>
     </html>

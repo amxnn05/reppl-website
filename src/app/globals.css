@@ -6,9 +6,15 @@
   --ink: #1c1b18;
   --ink-2: #4a4740;
   --muted: #7a756b;
-  --line: rgba(28, 27, 24, 0.12);
-  --line-2: rgba(28, 27, 24, 0.07);
+  --ink-rgb: 28 27 24;
+  --line: rgb(var(--ink-rgb) / 0.12);
+  --line-2: rgb(var(--ink-rgb) / 0.07);
   --accent: #c8b89a;
+  --shadow-rgb: 60 48 30;
+  --glass-rgb: 255 255 255;
+  --glass-strength: 1;
+  --grain-blend: multiply;
+  color-scheme: light;
 
   --sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   --serif: var(--font-serif), Georgia, serif;
@@ -18,6 +24,38 @@
   --gutter: clamp(16px, 4vw, 40px);
   --max: 1240px;
   --radius: 18px;
+}
+
+/* Dark theme: warm charcoal, same paper-and-ink mood. Applied before paint by
+   the inline script in layout.tsx (saved choice, else the system setting). */
+:root[data-theme="dark"] {
+  --bg: #12110f;
+  --bg-2: #1a1916;
+  --paper: #22201c;
+  --ink: #ece8df;
+  --ink-2: #bdb7ab;
+  --muted: #8c867a;
+  --ink-rgb: 236 232 223;
+  --accent: #a8987a;
+  --shadow-rgb: 0 0 0;
+  --glass-rgb: 255 255 255;
+  --glass-strength: 0.28;
+  --grain-blend: screen;
+  color-scheme: dark;
+}
+:root[data-theme="dark"] body::after {
+  opacity: 0.18;
+}
+
+/* Smooth cross-fade only while switching, so nothing animates on load. */
+:root.theme-switching *,
+:root.theme-switching *::before,
+:root.theme-switching *::after {
+  transition:
+    background-color 0.4s var(--ease),
+    color 0.4s var(--ease),
+    border-color 0.4s var(--ease),
+    fill 0.4s var(--ease) !important;
 }
 
 *,
@@ -52,7 +90,7 @@ body::after {
   pointer-events: none;
   z-index: 100;
   opacity: 0.35;
-  mix-blend-mode: multiply;
+  mix-blend-mode: var(--grain-blend);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.11 0 0 0 0 0.1 0 0 0 0 0.09 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -177,7 +215,7 @@ main,
 }
 .btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 30px -12px rgba(28, 27, 24, 0.45);
+  box-shadow: 0 10px 30px -12px rgb(var(--ink-rgb) / 0.45);
 }
 .btn:active {
   transform: translateY(0) scale(0.98);
@@ -256,15 +294,15 @@ main,
   transition:
     opacity 0.6s var(--ease),
     transform 0.9s var(--ease);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.08) 100%);
+  background: linear-gradient(180deg, rgb(var(--glass-rgb) / calc(0.32 * var(--glass-strength))) 0%, rgb(var(--glass-rgb) / calc(0.08 * var(--glass-strength))) 100%);
   -webkit-backdrop-filter: blur(10px) saturate(190%) brightness(1.05);
   backdrop-filter: blur(10px) saturate(190%) brightness(1.05);
   box-shadow:
-    inset 0 1px 0.5px rgba(255, 255, 255, 0.95),
-    inset 0 -1px 1px rgba(255, 255, 255, 0.4),
-    inset 0 0 12px rgba(255, 255, 255, 0.35),
-    0 1px 2px rgba(60, 48, 30, 0.06),
-    0 12px 32px -12px rgba(60, 48, 30, 0.28);
+    inset 0 1px 0.5px rgb(var(--glass-rgb) / calc(0.95 * var(--glass-strength))),
+    inset 0 -1px 1px rgb(var(--glass-rgb) / calc(0.4 * var(--glass-strength))),
+    inset 0 0 12px rgb(var(--glass-rgb) / calc(0.35 * var(--glass-strength))),
+    0 1px 2px rgb(var(--shadow-rgb) / 0.06),
+    0 12px 32px -12px rgb(var(--shadow-rgb) / 0.28);
 }
 /* Chromium can run an SVG filter on the backdrop: bend it at the rim like a lens. */
 .refract .nav-glass {
@@ -273,7 +311,7 @@ main,
 /* Open menu: frostier, so the links stay readable over anything. */
 .is-open .nav-glass,
 .refract .is-open .nav-glass {
-  background: linear-gradient(180deg, rgba(251, 250, 246, 0.82), rgba(251, 250, 246, 0.7));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--paper) 82%, transparent), color-mix(in srgb, var(--paper) 70%, transparent));
   -webkit-backdrop-filter: blur(28px) saturate(180%);
   backdrop-filter: blur(28px) saturate(180%);
 }
@@ -286,11 +324,11 @@ main,
   padding: 1px;
   background: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.95) 0%,
-    rgba(255, 255, 255, 0.25) 30%,
-    rgba(28, 27, 24, 0.1) 55%,
-    rgba(255, 255, 255, 0.3) 80%,
-    rgba(255, 255, 255, 0.85) 100%
+    rgb(var(--glass-rgb) / calc(0.95 * var(--glass-strength))) 0%,
+    rgb(var(--glass-rgb) / calc(0.25 * var(--glass-strength))) 30%,
+    rgb(var(--ink-rgb) / 0.1) 55%,
+    rgb(var(--glass-rgb) / calc(0.3 * var(--glass-strength))) 80%,
+    rgb(var(--glass-rgb) / calc(0.85 * var(--glass-strength))) 100%
   );
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
@@ -306,7 +344,7 @@ main,
   position: absolute;
   inset: 1px;
   border-radius: inherit;
-  background: radial-gradient(120% 90% at 30% -30%, rgba(255, 255, 255, 0.55), transparent 55%);
+  background: radial-gradient(120% 90% at 30% -30%, rgb(var(--glass-rgb) / calc(0.55 * var(--glass-strength))), transparent 55%);
   opacity: 0.8;
 }
 .is-scrolled .nav-glass,
@@ -377,7 +415,7 @@ main,
     color 0.3s;
 }
 .nav-links a:hover {
-  background: rgba(28, 27, 24, 0.06);
+  background: rgb(var(--ink-rgb) / 0.06);
   color: var(--ink);
 }
 .nav-toggle {
@@ -415,6 +453,53 @@ main,
   top: 19px;
   transform: rotate(-45deg);
 }
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.theme-toggle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background 0.3s,
+    border-color 0.3s,
+    transform 0.5s var(--ease);
+}
+.theme-toggle:hover {
+  background: rgb(var(--ink-rgb) / 0.06);
+  transform: rotate(-15deg);
+}
+.theme-toggle svg {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  transition:
+    transform 0.6s var(--ease),
+    opacity 0.4s var(--ease);
+}
+.theme-toggle .icon-sun {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+}
+:root[data-theme="dark"] .theme-toggle .icon-sun {
+  opacity: 1;
+  transform: none;
+}
+:root[data-theme="dark"] .theme-toggle .icon-moon {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.5);
+}
 .nav-sheet {
   display: none;
 }
@@ -426,6 +511,10 @@ main,
   }
   .nav-toggle {
     display: block;
+  }
+  .theme-toggle {
+    width: 40px;
+    height: 40px;
   }
   .is-scrolled .nav-shell,
   .is-open .nav-shell {
@@ -781,9 +870,9 @@ main,
   background: var(--bg-2);
   border: 1px solid var(--line);
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.6) inset,
-    0 40px 80px -40px rgba(60, 48, 30, 0.35),
-    0 12px 24px -16px rgba(60, 48, 30, 0.2);
+    0 1px 0 rgb(var(--glass-rgb) / calc(0.6 * var(--glass-strength))) inset,
+    0 40px 80px -40px rgb(var(--shadow-rgb) / 0.35),
+    0 12px 24px -16px rgb(var(--shadow-rgb) / 0.2);
 }
 .mock-side {
   display: flex;
@@ -842,7 +931,7 @@ main,
   height: 32px;
   border-radius: 9px;
   background: var(--paper);
-  box-shadow: 0 1px 3px rgba(60, 48, 30, 0.08);
+  box-shadow: 0 1px 3px rgb(var(--shadow-rgb) / 0.08);
   animation: active-tab 12s var(--ease) infinite;
 }
 @keyframes active-tab {
@@ -956,7 +1045,7 @@ main,
 .mock-title {
   height: 12px;
   width: 46%;
-  background: rgba(28, 27, 24, 0.2);
+  background: rgb(var(--ink-rgb) / 0.2);
   margin-bottom: 4px;
 }
 .mock-cols {
@@ -1152,7 +1241,7 @@ main,
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: rgba(28, 27, 24, 0.25);
+  background: rgb(var(--ink-rgb) / 0.25);
   transform-origin: left;
   transform: scaleX(var(--w));
   transition: transform 1.6s var(--ease);
@@ -1283,7 +1372,7 @@ main,
   transition: border-color 0.3s;
 }
 .copy:hover {
-  border-color: rgba(28, 27, 24, 0.3);
+  border-color: rgb(var(--ink-rgb) / 0.3);
 }
 .copy code {
   font-family: var(--mono);
@@ -1422,7 +1511,7 @@ main,
   line-height: 1;
   text-align: center;
   margin-top: clamp(48px, 8vw, 96px);
-  background: linear-gradient(180deg, var(--ink) 0%, rgba(28, 27, 24, 0.12) 85%);
+  background: linear-gradient(180deg, var(--ink) 0%, rgb(var(--ink-rgb) / 0.12) 85%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

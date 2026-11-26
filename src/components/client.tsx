@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Logo } from "./Logo";
 
 const reducedMotion = () =>
@@ -156,18 +156,21 @@ export function Nav({ items, name }: { items: NavItem[]; name: string }) {
               </a>
             ))}
           </nav>
-          <a href="#download" className="btn btn-small nav-cta">
-            Download
-          </a>
-          <button
-            className="nav-toggle"
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            onClick={() => setOpen((o) => !o)}
-          >
-            <span />
-            <span />
-          </button>
+          <div className="nav-actions">
+            <ThemeToggle />
+            <a href="#download" className="btn btn-small nav-cta">
+              Download
+            </a>
+            <button
+              className="nav-toggle"
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              onClick={() => setOpen((o) => !o)}
+            >
+              <span />
+              <span />
+            </button>
+          </div>
         </div>
         <div className="nav-sheet" aria-hidden={!open}>
           {items.map((i, n) => (
@@ -185,6 +188,59 @@ export function Nav({ items, name }: { items: NavItem[]; name: string }) {
         </div>
       </div>
     </header>
+  );
+}
+
+type Theme = "light" | "dark";
+
+// The theme lives on <html data-theme>, set before paint by layout.tsx.
+function subscribeTheme(onChange: () => void) {
+  const root = document.documentElement;
+  const observer = new MutationObserver(onChange);
+  observer.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+  // Keep following the system until the visitor picks a theme themselves.
+  const mq = window.matchMedia("(prefers-color-scheme: dark)");
+  const onSystem = (e: MediaQueryListEvent) => {
+    try {
+      if (localStorage.getItem("theme")) return;
+    } catch {}
+    root.dataset.theme = e.matches ? "dark" : "light";
+  };
+  mq.addEventListener("change", onSystem);
+  return () => {
+    observer.disconnect();
+    mq.removeEventListener("change", onSystem);
+  };
+}
+const readTheme = (): Theme =>
+  document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+
+/** Sun/moon switch beside the Download button. */
+function ThemeToggle() {
+  const theme = useSyncExternalStore(subscribeTheme, readTheme, () => null);
+
+  function toggle() {
+    const root = document.documentElement;
+    const next: Theme = readTheme() === "dark" ? "light" : "dark";
+    root.classList.add("theme-switching");
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem("theme", next);
+    } catch {}
+    window.setTimeout(() => root.classList.remove("theme-switching"), 450);
+  }
+
+  const label = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+  return (
+    <button className="theme-toggle" onClick={toggle} aria-label={label} title={label}>
+      <svg className="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
+      </svg>
+      <svg className="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" />
+      </svg>
+    </button>
   );
 }
 
