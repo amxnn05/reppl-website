@@ -1,5 +1,12 @@
 {
   "projects": {
     "default": "rippl-a7e8d"
+  },
+  "targets": {
+    "rippl-a7e8d": {
+      "hosting": {
+        "website": ["ripplbrowser"]
+      }
+    }
   }
 }
