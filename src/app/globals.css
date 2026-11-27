@@ -653,6 +653,22 @@ main,
   -webkit-mask-image: linear-gradient(180deg, transparent 5%, #000 45%, transparent 80%);
   opacity: 0.55;
 }
+/* The water (Water.tsx): a transparent canvas over the lines. While it runs,
+   the CSS rings step aside and only their glow stays. */
+.water {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  /* Only the hero's first screen: the window model below has its own. */
+  height: min(100%, 115svh);
+}
+.hero-bg[data-water="live"] .hero-lines,
+.hero-bg[data-water="live"] .ripple svg,
+.hero-bg[data-water="live"] .ripple-rings,
+.hero-bg[data-water="live"] .ripple-core {
+  display: none;
+}
 .ripple {
   position: absolute;
   left: 50%;
