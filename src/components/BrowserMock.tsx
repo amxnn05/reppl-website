@@ -10,7 +10,15 @@ import s from "./BrowserMock.module.css";
    foot, and the page as a white card with 10 px corners. Narrow screens get
    rippl's icon column (52 px). The tabs work; it scrolls into full screen. */
 
-type Tab = { id: string; title: string; host: string; path: string; mark: string | null };
+type Tab = {
+  id: string;
+  title: string;
+  host: string;
+  path: string;
+  mark: string | null;
+  /** A site group (Ctrl+Alt+G): its tabs show as one row of tiles. */
+  group?: string;
+};
 
 const TABS: Tab[] = [
   { id: "home", title: "New tab", host: "", path: "", mark: null },
@@ -20,6 +28,30 @@ const TABS: Tab[] = [
     host: "quietpaper.blog",
     path: "/on-small-software",
     mark: "Q",
+  },
+  {
+    id: "v-coast",
+    title: "Coastline at dawn · 4K60 — Vela",
+    host: "vela.video",
+    path: "/watch/coastline-at-dawn",
+    mark: "V",
+    group: "vela.video",
+  },
+  {
+    id: "v-train",
+    title: "Night train through the Alps — Vela",
+    host: "vela.video",
+    path: "/watch/night-train",
+    mark: "V",
+    group: "vela.video",
+  },
+  {
+    id: "v-rain",
+    title: "Rain on a tin roof, 3 hours — Vela",
+    host: "vela.video",
+    path: "/watch/rain-tin-roof",
+    mark: "V",
+    group: "vela.video",
   },
   {
     id: "trails",
@@ -153,7 +185,35 @@ export function BrowserMock() {
             </div>
 
             <ul className={s.tabs}>
-              {TABS.map((t, i) => (
+              {TABS.map((t, i) => {
+                // A site group: one row of tiles, drawn at its first tab.
+                if (t.group) {
+                  if (TABS.findIndex((x) => x.group === t.group) !== i) return null;
+                  const members = TABS.map((x, j) => [x, j] as const).filter(([x]) => x.group === t.group);
+                  const holds = members.some(([, j]) => j === active);
+                  return (
+                    <li key={t.group}>
+                      <div
+                        className={`${s.stack} ${holds ? s.stackFront : ""}`}
+                        title={`${t.group} · ${members.length} tabs (Ctrl+Alt+G)`}
+                      >
+                        {members.map(([x, j]) => (
+                          <button
+                            key={x.id}
+                            className={`${s.tile} ${j === active ? s.tileFront : ""}`}
+                            onClick={() => choose(j)}
+                            aria-current={j === active ? "page" : undefined}
+                            aria-label={x.title}
+                            title={x.title}
+                          >
+                            {loading === j ? <span className={s.ring} /> : <span className={s.tileMark}>{x.mark}</span>}
+                          </button>
+                        ))}
+                      </div>
+                    </li>
+                  );
+                }
+                return (
                 <li key={t.id}>
                   <button
                     className={`${s.row} ${i === active ? s.front : ""}`}
@@ -172,7 +232,8 @@ export function BrowserMock() {
                     </span>
                   </button>
                 </li>
-              ))}
+                );
+              })}
             </ul>
             <button className={s.newTab} onClick={() => choose(0)}>
               <span className={s.plus}>+</span>
@@ -181,10 +242,14 @@ export function BrowserMock() {
 
             <div className={s.foot}>
               <div className={s.download} aria-hidden="true">
-                <span className={s.dlName}>lakeside-loop.gpx</span>
+                <span className={s.dlTop}>
+                  <span className={s.dlName}>Coastline at dawn [x7Qk].mp4</span>
+                  <span className={s.dlTag}>4K60</span>
+                </span>
                 <span className={s.dlBar}>
                   <i />
                 </span>
+                <span className={s.dlStatus}>412 MB of 1.1 GB · 18 MB/s</span>
               </div>
               <div className={s.footRow}>
                 <span className={`${s.space} ${s.here}`}>1</span>
@@ -219,6 +284,9 @@ export function BrowserMock() {
 const PAGES: Record<string, ReactNode> = {
   home: <HomePage />,
   article: <ArticlePage />,
+  "v-coast": <VideoPage title="Coastline at dawn" scene="coast" link="vela.video/watch/coastline-at-dawn" grab />,
+  "v-train": <VideoPage title="Night train through the Alps" scene="train" link="vela.video/watch/night-train" />,
+  "v-rain": <VideoPage title="Rain on a tin roof, 3 hours" scene="rain" link="vela.video/watch/rain-tin-roof" />,
   trails: <TrailsPage />,
   history: <HistoryPage />,
 };
@@ -279,6 +347,40 @@ function ArticlePage() {
           has grown the most.
         </p>
       </article>
+    </div>
+  );
+}
+
+/** A video site's page; on one of them, Ctrl+Shift+Y's bar over it. */
+function VideoPage({ title, scene, link, grab }: { title: string; scene: string; link: string; grab?: boolean }) {
+  return (
+    <div className={s.video}>
+      <div className={`${s.player} ${s[`scene-${scene}`]}`}>
+        <span className={s.play} />
+        <div className={s.scrub}>
+          <span className={s.scrubFill} />
+        </div>
+      </div>
+      <div className={s.videoMeta}>
+        <h2>{title}</h2>
+        <p>
+          <span className={s.q}>2160p</span>
+          <span className={s.q}>60 fps</span>
+          <span className={s.q}>HDR</span>
+          <span className={s.faint}>Vela · 1.2M views</span>
+        </p>
+      </div>
+      {grab && (
+        <div className={s.grab}>
+          <div className={s.grabBox}>
+            <div className={s.grabField}>
+              <DownIcon />
+              <span>{link}</span>
+            </div>
+            <div className={s.grabNote}>Return: video (.mp4) · Shift+Return: audio only (.mp3)</div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -374,6 +476,14 @@ function SearchIcon() {
     <svg className={s.icon} viewBox="0 0 16 16" aria-hidden="true">
       <circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
       <path d="M10.5 10.5L14 14" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function DownIcon() {
+  return (
+    <svg className={s.icon} viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M8 2.5v7.5M4.8 7 8 10.2 11.2 7M3 13.3h10" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
