@@ -8,8 +8,9 @@ export const site = {
     "rippl is a small, fast, private web browser. No account, no telemetry, no server.",
   repo: "https://github.com/amxnn05/rippl",
   nav: [
-    { label: "Features", href: "#features" },
+    { label: "New", href: "#new" },
     { label: "Speed", href: "#speed" },
+    { label: "Features", href: "#features" },
     { label: "Privacy", href: "#privacy" },
     { label: "Download", href: "#download" },
   ],
@@ -17,6 +18,7 @@ export const site = {
 
 export const hero = {
   badge: "Now available on Linux",
+  news: { label: "New: videos in 4K60 · one row per site", href: "#new" },
   line1: "A browser,",
   line2: "shipped as a",
   emphasis: "browser.",
@@ -59,6 +61,28 @@ export const memory = {
     { name: "rippl", value: 950, ours: true },
     { name: "Brave", value: 1245 },
     { name: "Chromium", value: 1489 },
+  ],
+};
+
+// The newest things, shown first and large.
+export const highlights = {
+  title: "Two new things",
+  emphasis: "worth a keystroke.",
+  items: [
+    {
+      kind: "video" as const,
+      keys: ["Ctrl", "Shift", "Y"],
+      title: "Videos at their best.",
+      text: "Paste a link from YouTube, Vimeo or a thousand other sites and press Return. You get the highest resolution at the highest frame rate, with the best sound, as one .mp4. Shift+Return keeps only the sound.",
+      points: ["Up to 4K at 60 fps, HDR when there is", "Pause, resume, cancel", "Through yt-dlp, on your machine"],
+    },
+    {
+      kind: "group" as const,
+      keys: ["Ctrl", "Alt", "G"],
+      title: "One site, one row.",
+      text: "Every tab of a site folds into a single row as tall as a tab, with a small tile for each page. Click a tile to go to it. Press the keys again, or right-click a tab, to spread them out.",
+      points: ["From a tab's menu too", "Kept across restarts", "Ends by itself at one tab"],
+    },
   ],
 };
 
@@ -145,16 +169,17 @@ export const roadmapPage = {
     { title: "Passwords", text: "Kept in the system keyring, saved only after a sign-in works, never filled without a click." },
     { title: "More", text: "Split view, bookmark folders, settings edited from their own page, HTTPS-only, Global Privacy Control." },
     { title: "Shipping", text: "Logo, desktop entry, AppStream, default browser, links from other apps, install script, Arch and Flatpak packages, a welcome page." },
+    { title: "Videos", text: "Ctrl+Shift+Y, paste a link, Return: the highest resolution and frame rate, as .mp4, through yt-dlp, with pause, resume and cancel." },
+    { title: "Polish", text: "One site's tabs as one row (Ctrl+Alt+G), Shield off for a site in a moment, split views kept across restarts, the web cache kept under 512 MB." },
   ],
   next: [
-    { title: "Instant per-site Shield toggle", text: "Turn Shield off for one site without reloading anything else." },
-    { title: "Split view in the session", text: "Split pairs come back together after a restart." },
-    { title: "A capped HTTP cache", text: "A ceiling on how much disk the cache can take." },
+    { title: "Fingerprinting defences", text: "rippl's own, on top of what WebKit already does." },
+    { title: "Sleeping tabs across restarts", text: "Tabs that come back with their history without loading first." },
+    { title: "More from the video bar", text: "A quality picker, subtitles and playlists." },
   ],
   ideas: [
     "WPE WebKit instead of WebKitGTK, for a lighter UI process.",
     "A lighter renderer for the UI on hybrid-GPU laptops.",
-    "One web process shared by same-site tabs: less memory, weaker isolation.",
     "Keeping sleeping tabs' state across restarts.",
   ],
   outOfScope: [
@@ -173,6 +198,7 @@ export const privacyPage = {
     { what: "The pages you open", when: "When you open them", to: "Those sites, minus what Shield blocks." },
     { what: "Your search", when: "When you press Return (or as you type, if you turn suggestions on)", to: "Your search engine. DuckDuckGo by default." },
     { what: "Files you download", when: "When you download them", to: "The site they come from. Saved to your Downloads folder." },
+    { what: "A video you download", when: "Only when you press Return in Ctrl+Shift+Y's bar", to: "The video's site, asked by yt-dlp on your machine. Nothing of rippl's goes with it: no cookies, no history." },
     { what: "Filter-list updates", when: "First launch, then when older than four days", to: "easylist.to and uBlock Origin's lists: plain requests, no cookies." },
     { what: "Site icons", when: "When a page names its icon", to: "The site itself, as part of loading it." },
     { what: "Anything else", when: "Never", to: "No update check, no phone-home, no favicon service, no safe-browsing lookup." },

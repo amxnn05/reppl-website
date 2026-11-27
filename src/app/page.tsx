@@ -2,10 +2,12 @@ import type { CSSProperties } from "react";
 import { BrowserMock } from "@/components/BrowserMock";
 import { CopyCommand, CountUp, Nav, RevealObserver, SectionNavigation } from "@/components/client";
 import { Footer } from "@/components/Footer";
+import { Highlights } from "@/components/Highlights";
 import { Ripple } from "@/components/Ripple";
 import {
   features,
   hero,
+  highlights,
   install,
   memory,
   pillars,
@@ -65,10 +67,17 @@ export default function Home() {
               <span>{site.year}</span>
             </div>
 
-            <p className="badge enter" style={d(100)}>
-              <span className="dot" />
-              {hero.badge}
-            </p>
+            <div className="badges enter" style={d(100)}>
+              <p className="badge">
+                <span className="dot" />
+                {hero.badge}
+              </p>
+              <a className="badge badge-new" href={hero.news.href}>
+                <span className="mono">New</span>
+                {hero.news.label.replace(/^New: /, "")}
+                <Arrow />
+              </a>
+            </div>
 
             <h1 className="hero-title">
               <span className="line">
@@ -132,9 +141,18 @@ export default function Home() {
           ))}
         </section>
 
+        {/* New */}
+        <section id="new" className="section container">
+          <SectionHead n={1} label="New" />
+          <h2 className="sec-title" data-reveal>
+            {highlights.title} <em>{highlights.emphasis}</em>
+          </h2>
+          <Highlights />
+        </section>
+
         {/* Speed */}
         <section id="speed" className="section container">
-          <SectionHead n={1} label="Speed" />
+          <SectionHead n={2} label="Speed" />
           <h2 className="sec-title" data-reveal>
             Light enough to <em>forget</em> it&apos;s there.
           </h2>
@@ -174,7 +192,7 @@ export default function Home() {
 
         {/* Features */}
         <section id="features" className="section container">
-          <SectionHead n={2} label="Features" />
+          <SectionHead n={3} label="Features" />
           <h2 className="sec-title" data-reveal>
             Everyday things, <em>done quietly.</em>
           </h2>
@@ -191,7 +209,7 @@ export default function Home() {
 
         {/* Privacy */}
         <section id="privacy" className="section container">
-          <SectionHead n={3} label="Privacy" />
+          <SectionHead n={4} label="Privacy" />
           <div className="privacy">
             <h2 className="sec-title privacy-statement" data-reveal>
               {privacy.statement}
@@ -209,7 +227,7 @@ export default function Home() {
 
         {/* Download */}
         <section id="download" className="section container">
-          <SectionHead n={4} label="Download" />
+          <SectionHead n={5} label="Download" />
           <div className="download">
             <div className="download-intro" data-reveal>
               <h2 className="sec-title">

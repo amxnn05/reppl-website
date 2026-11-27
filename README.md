@@ -14,6 +14,12 @@ Live at **[ripplbrowser.web.app](https://ripplbrowser.web.app)**.
 
 - `/`: the landing page, with a working model of rippl's window (four clickable tabs, drawn from
   the app's own `look.rs` palette and sizes) that grows on scroll.
+- **New** (first section, linked from the hero's badge): rippl's two newest features, large, each
+  with a small animated model:
+  - **Videos at their best** (`Ctrl+Shift+Y`): the highest resolution and frame rate, as `.mp4`.
+  - **One site, one row** (`Ctrl+Alt+G`): a site's tabs folding into one row of tiles.
+
+  Their text is `highlights` in `content.ts`; the models are in `src/components/Highlights.tsx`.
 - `/roadmap`, `/privacy`, `/license`: built from rippl's roadmap, privacy notes and MIT license.
 
 All the words live in [`src/content.ts`](src/content.ts). Edit that one file; the layout adapts.
