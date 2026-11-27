@@ -1,11 +1,10 @@
 import type { CSSProperties } from "react";
 import { BrowserMock } from "@/components/BrowserMock";
 import { CopyCommand, CountUp, Nav, RevealObserver, SectionNavigation } from "@/components/client";
-import { Logo } from "@/components/Logo";
+import { Footer } from "@/components/Footer";
 import { Ripple } from "@/components/Ripple";
 import {
   features,
-  footer,
   hero,
   install,
   memory,
@@ -59,7 +58,9 @@ export default function Home() {
 
           <div className="container hero-inner">
             <div className="hero-meta mono">
-              <span>{site.name} / v{site.version}</span>
+              <span>
+                {site.name} / v{site.version}
+              </span>
               <span className="hide-sm">Small · Fast · Private</span>
               <span>{site.year}</span>
             </div>
@@ -92,7 +93,12 @@ export default function Home() {
                   {hero.primary.label}
                   <Arrow />
                 </a>
-                <a href={hero.secondary.href} className="btn btn-ghost" target="_blank" rel="noreferrer">
+                <a
+                  href={hero.secondary.href}
+                  className="btn btn-ghost"
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   {hero.secondary.label}
                 </a>
               </div>
@@ -102,13 +108,15 @@ export default function Home() {
               {platforms.map((p) => (
                 <li key={p.name} className={p.status}>
                   <span className="p-name">{p.name}</span>
-                  <span className="p-status mono">{p.status === "available" ? "Available" : "Soon"}</span>
+                  <span className="p-status mono">
+                    {p.status === "available" ? "Available" : "Soon"}
+                  </span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="container mock-wrap enter-mock" style={d(1000)}>
+          <div className="enter-mock" style={d(1000)}>
             <BrowserMock />
           </div>
         </section>
@@ -152,7 +160,11 @@ export default function Home() {
               <div key={r.name} className={`bar-row ${r.ours ? "ours" : ""}`}>
                 <span className="bar-name">{r.name}</span>
                 <span className="bar">
-                  <i style={{ "--w": r.value / maxMem, "--d": `${200 + i * 140}ms` } as CSSProperties} />
+                  <i
+                    style={
+                      { "--w": r.value / maxMem, "--d": `${200 + i * 140}ms` } as CSSProperties
+                    }
+                  />
                 </span>
                 <span className="bar-val mono tabular">{r.value.toLocaleString("en-US")}</span>
               </div>
@@ -226,41 +238,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="footer">
-        <div className="container">
-          <div className="footer-top">
-            <div className="footer-brand" data-reveal>
-              <Logo className="footer-logo" />
-              <p className="muted">{site.description}</p>
-            </div>
-            {footer.columns.map((c, i) => (
-              <div key={c.title} className="footer-col" data-reveal style={d(100 + i * 100)}>
-                <span className="mono">{c.title}</span>
-                {c.links.map((l) => (
-                  <a key={l.label} href={l.href} {...(l.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}>
-                    {l.label}
-                  </a>
-                ))}
-              </div>
-            ))}
-            <a href="#top" className="to-top" aria-label="Back to top">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 20V5M6 11l6-6 6 6" fill="none" stroke="currentColor" strokeWidth="1.25" />
-              </svg>
-            </a>
-          </div>
-
-          <div className="wordmark" aria-hidden="true" data-reveal>
-            {site.name}
-          </div>
-
-          <div className="footer-meta mono">
-            <span>© {site.year} {site.name}</span>
-            <span className="hide-sm">Made on Linux</span>
-            <span>v{site.version}</span>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </>
   );
 }

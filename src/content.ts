@@ -121,10 +121,102 @@ export const footer = {
       title: "Project",
       links: [
         { label: "Source", href: site.repo },
-        { label: "Roadmap", href: `${site.repo}/blob/craft/docs/roadmap.md` },
-        { label: "Privacy notes", href: `${site.repo}/blob/craft/docs/privacy.md` },
-        { label: "License", href: `${site.repo}/blob/craft/LICENSE` },
+        { label: "Roadmap", href: "/roadmap" },
+        { label: "Privacy notes", href: "/privacy" },
+        { label: "License", href: "/license" },
       ],
     },
+  ],
+};
+
+/* ---------- Pages: /roadmap, /privacy, /license ---------- */
+
+export const roadmapPage = {
+  label: "Roadmap",
+  title: "Where rippl is,",
+  emphasis: "and where it's going.",
+  lede: "rippl is built in phases, each one finished and measured before the next begins. Here is what's shipped, what's next, and what's deliberately left out.",
+  shipped: [
+    { title: "The basics", text: "The field, tabs, keyboard shortcuts, your session restored, private tabs." },
+    { title: "Memory", text: "Lazy restore, tabs that sleep, reacting to memory pressure, per-process limits and heap trimming." },
+    { title: "Shield", text: "Ads and trackers blocked inside WebKit, private defaults, private search engines." },
+    { title: "Everyday", text: "History with ranked suggestions and inline completion, bookmarks, downloads, find in page, permission prompts, light and dark." },
+    { title: "Extras", text: "Pinned tabs, reading mode, hiding anything on a page for good, history, bookmarks and settings as pages, bookmark import." },
+    { title: "Passwords", text: "Kept in the system keyring, saved only after a sign-in works, never filled without a click." },
+    { title: "More", text: "Split view, bookmark folders, settings edited from their own page, HTTPS-only, Global Privacy Control." },
+    { title: "Shipping", text: "Logo, desktop entry, AppStream, default browser, links from other apps, install script, Arch and Flatpak packages, a welcome page." },
+  ],
+  next: [
+    { title: "Instant per-site Shield toggle", text: "Turn Shield off for one site without reloading anything else." },
+    { title: "Split view in the session", text: "Split pairs come back together after a restart." },
+    { title: "A capped HTTP cache", text: "A ceiling on how much disk the cache can take." },
+  ],
+  ideas: [
+    "WPE WebKit instead of WebKitGTK, for a lighter UI process.",
+    "A lighter renderer for the UI on hybrid-GPU laptops.",
+    "One web process shared by same-site tabs: less memory, weaker isolation.",
+    "Keeping sleeping tabs' state across restarts.",
+  ],
+  outOfScope: [
+    { title: "Chrome extensions", text: "WebKitGTK has no WebExtensions API." },
+    { title: "Accounts or a server", text: "No sync service, no sign-in, nothing of ours to send data to." },
+    { title: "An auto-updater", text: "On Linux, the system's package manager keeps rippl up to date." },
+  ],
+};
+
+export const privacyPage = {
+  label: "Privacy notes",
+  title: "Nothing about you,",
+  emphasis: "because there's nowhere for it to go.",
+  lede: "rippl has no account, no server, no telemetry, no crash reporting and no analytics. This page lists every request it makes, and every protection that's on.",
+  leaves: [
+    { what: "The pages you open", when: "When you open them", to: "Those sites, minus what Shield blocks." },
+    { what: "Your search", when: "When you press Return (or as you type, if you turn suggestions on)", to: "Your search engine. DuckDuckGo by default." },
+    { what: "Files you download", when: "When you download them", to: "The site they come from. Saved to your Downloads folder." },
+    { what: "Filter-list updates", when: "First launch, then when older than four days", to: "easylist.to and uBlock Origin's lists: plain requests, no cookies." },
+    { what: "Site icons", when: "When a page names its icon", to: "The site itself, as part of loading it." },
+    { what: "Anything else", when: "Never", to: "No update check, no phone-home, no favicon service, no safe-browsing lookup." },
+  ],
+  engines: [
+    { name: "DuckDuckGo", why: "The default. Mature, private by policy, good results." },
+    { name: "Brave Search", why: "Its own independent index, no profiling." },
+    { name: "Startpage", why: "Google's results, fetched for you so Google doesn't see you." },
+    { name: "Mojeek", why: "Its own index, no tracking, based in the UK." },
+    { name: "Qwant", why: "Based in the EU, under GDPR." },
+    { name: "Your own SearXNG", why: "The strongest option: nobody but you sees your searches." },
+  ],
+  enginesNote: "rippl adds no tracking parameters to searches. Google isn't on the list: you can visit it like any site, but rippl never sends your searches there on its own.",
+  protections: [
+    { title: "Shield", text: "EasyList, EasyPrivacy and uBlock Origin's lists (~130k rules) block ads and trackers inside WebKit before any request is sent." },
+    { title: "No third-party cookies", text: "A site embedded in another site's page can't set or read cookies." },
+    { title: "Tracking prevention", text: "WebKit's Intelligent Tracking Prevention partitions or purges the storage of cross-site trackers." },
+    { title: "HTTPS-only", text: "Every request to a public host is upgraded before it leaves. If a site has no HTTPS, rippl tells you." },
+    { title: "Global Privacy Control", text: "Every request says \u201cdo not sell or share my data\u201d, which laws like the CCPA treat as an opt-out." },
+    { title: "Click IDs removed", text: "fbclid, gclid and twenty others are stripped from every address. Copying a link drops utm tags too." },
+    { title: "Permissions asked, per site", text: "Camera, microphone, location, notifications and more are always asked for, never granted silently." },
+    { title: "Passwords in your keyring", text: "Kept by the system keyring, never in rippl's files, and never filled without a click." },
+    { title: "Local suggestions", text: "The field suggests from your own history, bookmarks and tabs. Nothing typed is sent before Return." },
+    { title: "Pop-ups need a click", text: "A window a page opens on its own is refused and offered in a bar instead." },
+    { title: "Private tabs", text: "Each has its own throwaway cookie jar and storage, and is never written to the session." },
+    { title: "Sandboxed pages", text: "Every web process runs in a bubblewrap sandbox." },
+  ],
+  gaps: [
+    { title: "Fingerprinting", text: "WebKit has some built-in defences. rippl adds none of its own yet." },
+    { title: "WebRTC", text: "WebKit hides your local IP with mDNS, but WebRTC stays on because video calls need it." },
+    { title: "Extended filter rules", text: "Shield skips the ~1,000 rules WebKit can't express. That only means blocking a little less, never breaking a page." },
+  ],
+};
+
+export const licensePage = {
+  label: "License",
+  title: "Free to use,",
+  emphasis: "free to change.",
+  lede: "rippl is open source under the MIT License: use it, study it, change it and share it.",
+  name: "MIT License",
+  copyright: "Copyright (c) 2026 amxnn05",
+  body: [
+    'Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:',
+    "The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.",
+    'THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.',
   ],
 };

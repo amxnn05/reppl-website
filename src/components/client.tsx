@@ -1,31 +1,57 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import Lenis from "lenis";
 import { Logo } from "./Logo";
 
 const reducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/** Smooth scrolling (Lenis) and in-page links that glide to their section. */
 export function SectionNavigation() {
   useEffect(() => {
-    function scrollToSection(hash: string) {
+    // Lenis smooths wheel and trackpad; touch keeps the platform's own feel.
+    // Visitors who ask for reduced motion keep plain native scrolling.
+    const lenis = reducedMotion()
+      ? null
+      : new Lenis({ autoRaf: true, lerp: 0.09, wheelMultiplier: 1, smoothWheel: true });
+
+    function scrollToSection(hash: string, immediate = false) {
       const section = document.getElementById(hash.slice(1));
       if (!section) return false;
       section.tabIndex = -1;
       section.focus({ preventScroll: true });
-      section.scrollIntoView();
+      if (lenis) {
+        const isTop = hash === "#top";
+        // Lenis honours the page's scroll-padding-top, which leaves room for the nav.
+        lenis.scrollTo(isTop ? 0 : section, {
+          immediate,
+          duration: 1.4,
+          easing: (t) => 1 - Math.pow(1 - t, 4),
+        });
+      } else {
+        section.scrollIntoView();
+      }
       return true;
     }
 
     function clearFragment() {
       if (!window.location.hash) return;
-      scrollToSection(window.location.hash);
+      scrollToSection(window.location.hash, true);
       history.replaceState(history.state, "", location.pathname + location.search);
     }
 
     function handleClick(event: MouseEvent) {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
-          event.shiftKey || event.altKey || !(event.target instanceof Element)) return;
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey ||
+        !(event.target instanceof Element)
+      )
+        return;
       const link = event.target.closest<HTMLAnchorElement>('a[href^="#"]');
       if (link && scrollToSection(link.hash)) event.preventDefault();
     }
@@ -36,6 +62,7 @@ export function SectionNavigation() {
     return () => {
       window.removeEventListener("hashchange", clearFragment);
       document.removeEventListener("click", handleClick);
+      lenis?.destroy();
     };
   }, []);
   return null;
@@ -108,7 +135,8 @@ export function CountUp({ value, decimals = 0 }: { value: number; decimals?: num
 
 type NavItem = { label: string; href: string };
 
-export function Nav({ items, name }: { items: NavItem[]; name: string }) {
+/** `base` is "" on the home page and "/" elsewhere, so section links lead home. */
+export function Nav({ items, name, base = "" }: { items: NavItem[]; name: string; base?: string }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -141,7 +169,7 @@ export function Nav({ items, name }: { items: NavItem[]; name: string }) {
         <div className="nav-glass" aria-hidden="true" />
         <div className="nav-inner">
           <a
-            href="#top"
+            href={base ? "/" : "#top"}
             className="brand"
             aria-label={`${name} home`}
             onClick={() => setOpen(false)}
@@ -151,14 +179,14 @@ export function Nav({ items, name }: { items: NavItem[]; name: string }) {
           </a>
           <nav className="nav-links" aria-label="Primary">
             {items.map((i) => (
-              <a key={i.href} href={i.href}>
+              <a key={i.href} href={base + i.href}>
                 {i.label}
               </a>
             ))}
           </nav>
           <div className="nav-actions">
             <ThemeToggle />
-            <a href="#download" className="btn btn-small nav-cta">
+            <a href={`${base}#download`} className="btn btn-small nav-cta">
               Download
             </a>
             <button
@@ -176,7 +204,7 @@ export function Nav({ items, name }: { items: NavItem[]; name: string }) {
           {items.map((i, n) => (
             <a
               key={i.href}
-              href={i.href}
+              href={base + i.href}
               tabIndex={open ? 0 : -1}
               style={{ "--i": n } as React.CSSProperties}
               onClick={() => setOpen(false)}
@@ -198,19 +226,7 @@ function subscribeTheme(onChange: () => void) {
   const root = document.documentElement;
   const observer = new MutationObserver(onChange);
   observer.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
-  // Keep following the system until the visitor picks a theme themselves.
-  const mq = window.matchMedia("(prefers-color-scheme: dark)");
-  const onSystem = (e: MediaQueryListEvent) => {
-    try {
-      if (localStorage.getItem("theme")) return;
-    } catch {}
-    root.dataset.theme = e.matches ? "dark" : "light";
-  };
-  mq.addEventListener("change", onSystem);
-  return () => {
-    observer.disconnect();
-    mq.removeEventListener("change", onSystem);
-  };
+  return () => observer.disconnect();
 }
 const readTheme = (): Theme =>
   document.documentElement.dataset.theme === "dark" ? "dark" : "light";
@@ -233,10 +249,27 @@ function ThemeToggle() {
   const label = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
   return (
     <button className="theme-toggle" onClick={toggle} aria-label={label} title={label}>
-      <svg className="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <svg
+        className="icon-moon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
         <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
       </svg>
-      <svg className="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+      <svg
+        className="icon-sun"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        aria-hidden="true"
+      >
         <circle cx="12" cy="12" r="4" />
         <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" />
       </svg>

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter_Tight, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import { site } from "@/content";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 
 const sans = Inter_Tight({ variable: "--font-sans", subsets: ["latin"] });
@@ -18,17 +19,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4f1ea" },
-    { media: "(prefers-color-scheme: dark)", color: "#12110f" },
-  ],
+  themeColor: "#f4f1ea",
 };
 
-// Runs before first paint: saved choice wins, otherwise follow the system.
+// Runs before first paint: the saved choice, otherwise light.
 const themeScript = `document.documentElement.classList.add('js');
 try {
   var t = localStorage.getItem('theme');
-  if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  if (t !== 'light' && t !== 'dark') t = 'light';
   document.documentElement.dataset.theme = t;
 } catch (e) {}`;
 
