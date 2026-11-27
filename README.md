@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<p align="center"><img src="src/app/icon.svg" width="96" alt="rippl"></p>
 
-## Getting Started
+# rippl website
 
-First, run the development server:
+The landing page for [rippl](https://github.com/amxnn05/rippl), a small, fast, private web browser.
+Live at **[ripplbrowser.web.app](https://ripplbrowser.web.app)**.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/preview-dark.png">
+  <img src=".github/preview-light.png" alt="The hero's working model of rippl's window: a column of tabs beside the page as a card">
+</picture>
+
+## What's here
+
+- `/`: the landing page, with a working model of rippl's window (four clickable tabs, drawn from
+  the app's own `look.rs` palette and sizes) that grows on scroll.
+- `/roadmap`, `/privacy`, `/license`: built from rippl's roadmap, privacy notes and MIT license.
+
+All the words live in [`src/content.ts`](src/content.ts). Edit that one file; the layout adapts.
+
+Next.js 16 (static export), TypeScript, plain CSS, [Lenis](https://github.com/darkroomengineering/lenis)
+for smooth scrolling. Light by default, with a dark theme the visitor can pick.
+
+## Run it
+
+```sh
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # static site in out/
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`next start` doesn't work with a static export; to preview a build, serve `out/`
+(for example `npx serve out`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Firebase Hosting (project `rippl-a7e8d`, site `ripplbrowser`). The build runs before every deploy:
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```sh
+npx firebase-tools deploy --only hosting
+```
