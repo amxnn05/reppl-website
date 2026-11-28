@@ -17,13 +17,13 @@ export const site = {
 };
 
 export const hero = {
-  badge: "1.0 · macOS, Windows and Linux",
-  news: { label: "New: rippl 1.0 on macOS and Windows", href: "#download" },
+  badge: "1.0 beta · macOS, Windows and Linux",
+  news: { label: "New: rippl 1.0 beta on macOS and Windows", href: "#download" },
   line1: "A browser,",
   line2: "shipped as a",
   emphasis: "browser.",
   body: "Small, fast and private. A column of tabs, one field, and the page — nothing else between you and the web.",
-  primary: { label: "Download rippl 1.0", href: "#download" },
+  primary: { label: "Download the beta", href: "#download" },
   secondary: { label: "View source", href: site.repo },
 };
 
@@ -126,7 +126,7 @@ export const privacy = {
 
 export const install = {
   title: "Get rippl.",
-  note: "One line installs rippl, and yt-dlp, ffmpeg and Deno for downloading videos.",
+  note: "rippl is in beta on every system: expect rough edges, and tell us what breaks. One line installs rippl, and yt-dlp, ffmpeg and Deno for downloading videos.",
   commands: [
     { label: "macOS · Linux", command: "curl -fsSL https://ripplbrowser.web.app/install.sh | sh" },
     { label: "Windows · PowerShell", command: "irm https://ripplbrowser.web.app/install.ps1 | iex" },
@@ -174,7 +174,7 @@ export const roadmapPage = {
     { title: "Shipping", text: "Logo, desktop entry, AppStream, default browser, links from other apps, install script, Arch and Flatpak packages, a welcome page." },
     { title: "Videos", text: "Ctrl+Shift+Y, paste a link, Return: the highest resolution and frame rate, as .mp4, through yt-dlp, with pause, resume and cancel." },
     { title: "Polish", text: "One site's tabs as one row (Ctrl+Alt+G), Shield off for a site in a moment, split views kept across restarts, the web cache kept under 512 MB." },
-    { title: "Everywhere (1.0)", text: "macOS on the system's WebKit, Windows on WebView2, one install command on each that brings yt-dlp, ffmpeg and Deno too." },
+    { title: "Everywhere (1.0 beta)", text: "macOS on the system's WebKit, Windows on WebView2, one install command on each that brings yt-dlp, ffmpeg and Deno too." },
   ],
   next: [
     { title: "The rest on macOS and Windows", text: "Peek, reading mode, hiding elements, saved passwords, the AI add-on, sync, more windows: what Linux has, there too." },

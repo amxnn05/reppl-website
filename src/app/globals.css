@@ -2027,3 +2027,9 @@ main,
 
 .install-line { display: grid; gap: 6px; margin-top: 14px; }
 .install-label { font-size: 12px; letter-spacing: 0.02em; }
+
+/* Beta, beside what's released. */
+.beta-tag { display: inline-block; vertical-align: middle; margin-left: 10px; padding: 3px 8px; border-radius: 999px;
+  border: 1px solid var(--line); color: var(--muted); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+  line-height: 1.2; font-style: normal; }
+.sec-title .beta-tag { font-size: 12px; transform: translateY(-0.4em); }
