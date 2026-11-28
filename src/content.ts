@@ -17,25 +17,26 @@ export const site = {
 };
 
 export const hero = {
-  badge: "1.0 beta · macOS and Linux",
+  badge: "1.0 · Linux, and macOS in beta",
   news: { label: "New: rippl 1.0 beta on macOS", href: "#download" },
   line1: "A browser,",
   line2: "shipped as a",
   emphasis: "browser.",
   body: "Small, fast and private. A column of tabs, one field, and the page — nothing else between you and the web.",
-  primary: { label: "Download the beta", href: "#download" },
+  primary: { label: "Download rippl", href: "#download" },
   secondary: { label: "View source", href: site.repo },
 };
 
 export type Platform = {
   name: string;
   status: "available" | "soon";
+  beta?: boolean;
   detail: string;
   href?: string;
 };
 
 export const platforms: Platform[] = [
-  { name: "macOS", status: "available", detail: "Apple silicon and Intel · with the command above" },
+  { name: "macOS", status: "available", beta: true, detail: "Apple silicon and Intel · with the command above" },
   { name: "Windows", status: "soon", detail: "Coming through the Microsoft Store" },
   { name: "Linux", status: "available", detail: "Flatpak · Arch · from source", href: "https://github.com/amxnn05/rippl/releases/latest/download/rippl-linux-x86_64.flatpak" },
   { name: "Android", status: "soon", detail: "In the works" },
@@ -126,7 +127,7 @@ export const privacy = {
 
 export const install = {
   title: "Get rippl.",
-  note: "rippl is in beta: expect rough edges, and tell us what breaks. In a terminal, one line installs rippl, and yt-dlp, ffmpeg and Deno for downloading videos. Windows is coming through the Microsoft Store.",
+  note: "rippl for macOS is in beta: expect rough edges, and tell us what breaks. In a terminal, one line installs rippl, and yt-dlp, ffmpeg and Deno for downloading videos. Windows is coming through the Microsoft Store.",
   commands: [
     { label: "macOS · Linux", command: "curl -fsSL https://ripplbrowser.web.app/install.sh | sh" },
   ],

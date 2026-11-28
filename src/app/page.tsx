@@ -118,7 +118,7 @@ export default function Home() {
                 <li key={p.name} className={p.status}>
                   <span className="p-name">{p.name}</span>
                   <span className="p-status mono">
-                    {p.status === "available" ? "Beta" : "Soon"}
+                    {p.status === "available" ? (p.beta ? "Beta" : "Available") : "Soon"}
                   </span>
                 </li>
               ))}
@@ -231,7 +231,7 @@ export default function Home() {
           <div className="download">
             <div className="download-intro" data-reveal>
               <h2 className="sec-title">
-                Get <em>rippl.</em> <span className="beta-tag mono">Beta</span>
+                Get <em>rippl.</em>
               </h2>
               <p className="muted">{install.note}</p>
               {install.commands.map((c) => (
@@ -247,7 +247,7 @@ export default function Home() {
                   <span className="mono">{pad(i + 1)}</span>
                   <span className="dl-name">
                     {p.name}
-                    {p.status === "available" && <span className="beta-tag mono">Beta</span>}
+                    {p.beta && <span className="beta-tag mono">Beta</span>}
                   </span>
                   <span className="dl-detail muted">{p.detail}</span>
                   {p.status === "available" && p.href ? (
