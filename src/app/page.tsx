@@ -4,7 +4,6 @@ import { CopyCommand, CountUp, Nav, RevealObserver, SectionNavigation } from "@/
 import { Footer } from "@/components/Footer";
 import { Highlights } from "@/components/Highlights";
 import { Ripple } from "@/components/Ripple";
-import { Water } from "@/components/Water";
 import {
   features,
   hero,
@@ -57,7 +56,6 @@ export default function Home() {
           <div className="hero-bg" aria-hidden="true">
             <div className="hero-lines" />
             <Ripple />
-            <Water />
           </div>
 
           <div className="container hero-inner">
