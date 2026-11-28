@@ -2024,3 +2024,6 @@ main,
   line-height: 1.65;
   color: var(--ink-2);
 }
+
+.install-line { display: grid; gap: 6px; margin-top: 14px; }
+.install-label { font-size: 12px; letter-spacing: 0.02em; }

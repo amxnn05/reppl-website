@@ -234,7 +234,12 @@ export default function Home() {
                 Get <em>rippl.</em>
               </h2>
               <p className="muted">{install.note}</p>
-              <CopyCommand command={install.command} />
+              {install.commands.map((c) => (
+                <div key={c.label} className="install-line">
+                  <span className="mono muted install-label">{c.label}</span>
+                  <CopyCommand command={c.command} />
+                </div>
+              ))}
             </div>
             <ul className="download-list">
               {platforms.map((p, i) => (

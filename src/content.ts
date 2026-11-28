@@ -2,7 +2,7 @@
 
 export const site = {
   name: "rippl",
-  version: "0.1",
+  version: "1.0",
   year: 2026,
   description:
     "rippl is a small, fast, private web browser. No account, no telemetry, no server.",
@@ -17,13 +17,13 @@ export const site = {
 };
 
 export const hero = {
-  badge: "Now available on Linux",
-  news: { label: "New: videos in 4K60 · one row per site", href: "#new" },
+  badge: "1.0 · macOS, Windows and Linux",
+  news: { label: "New: rippl 1.0 on macOS and Windows", href: "#download" },
   line1: "A browser,",
   line2: "shipped as a",
   emphasis: "browser.",
   body: "Small, fast and private. A column of tabs, one field, and the page — nothing else between you and the web.",
-  primary: { label: "Download for Linux", href: "#download" },
+  primary: { label: "Download rippl 1.0", href: "#download" },
   secondary: { label: "View source", href: site.repo },
 };
 
@@ -35,9 +35,9 @@ export type Platform = {
 };
 
 export const platforms: Platform[] = [
-  { name: "Linux", status: "soon", detail: "Arch · Flatpak · from source", href: "#download" },
-  { name: "Windows", status: "soon", detail: "In the works" },
-  { name: "macOS", status: "soon", detail: "In the works" },
+  { name: "macOS", status: "available", detail: "Apple silicon and Intel · .dmg", href: "https://github.com/amxnn05/rippl/releases/latest/download/rippl-macos-universal.dmg" },
+  { name: "Windows", status: "available", detail: "Windows 10 and 11 · installer", href: "https://github.com/amxnn05/rippl/releases/latest/download/rippl-windows-x64-setup.exe" },
+  { name: "Linux", status: "available", detail: "Flatpak · Arch · from source", href: "https://github.com/amxnn05/rippl/releases/latest/download/rippl-linux-x86_64.flatpak" },
   { name: "Android", status: "soon", detail: "In the works" },
 ];
 
@@ -126,8 +126,11 @@ export const privacy = {
 
 export const install = {
   title: "Get rippl.",
-  note: "Linux today. The rest are on their way.",
-  command: "test beta version from github",
+  note: "One line installs rippl, and yt-dlp, ffmpeg and Deno for downloading videos.",
+  commands: [
+    { label: "macOS · Linux", command: "curl -fsSL https://ripplbrowser.web.app/install.sh | sh" },
+    { label: "Windows · PowerShell", command: "irm https://ripplbrowser.web.app/install.ps1 | iex" },
+  ],
 };
 
 export const footer = {
@@ -171,8 +174,11 @@ export const roadmapPage = {
     { title: "Shipping", text: "Logo, desktop entry, AppStream, default browser, links from other apps, install script, Arch and Flatpak packages, a welcome page." },
     { title: "Videos", text: "Ctrl+Shift+Y, paste a link, Return: the highest resolution and frame rate, as .mp4, through yt-dlp, with pause, resume and cancel." },
     { title: "Polish", text: "One site's tabs as one row (Ctrl+Alt+G), Shield off for a site in a moment, split views kept across restarts, the web cache kept under 512 MB." },
+    { title: "Everywhere (1.0)", text: "macOS on the system's WebKit, Windows on WebView2, one install command on each that brings yt-dlp, ffmpeg and Deno too." },
   ],
   next: [
+    { title: "The rest on macOS and Windows", text: "Peek, reading mode, hiding elements, saved passwords, the AI add-on, sync, more windows: what Linux has, there too." },
+    { title: "Signed builds", text: "Signed by Apple and Microsoft, so a download from the browser opens without a warning." },
     { title: "Fingerprinting defences", text: "rippl's own, on top of what WebKit already does." },
     { title: "Sleeping tabs across restarts", text: "Tabs that come back with their history without loading first." },
     { title: "More from the video bar", text: "A quality picker, subtitles and playlists." },
@@ -183,9 +189,9 @@ export const roadmapPage = {
     "Keeping sleeping tabs' state across restarts.",
   ],
   outOfScope: [
-    { title: "Chrome extensions", text: "WebKitGTK has no WebExtensions API." },
+    { title: "Chrome extensions", text: "WebKit has no WebExtensions API rippl can use, on any of the three systems." },
     { title: "Accounts or a server", text: "No sync service, no sign-in, nothing of ours to send data to." },
-    { title: "An auto-updater", text: "On Linux, the system's package manager keeps rippl up to date." },
+    { title: "An auto-updater", text: "Run the install command again to update. On Linux, Flatpak keeps rippl up to date." },
   ],
 };
 
@@ -199,6 +205,7 @@ export const privacyPage = {
     { what: "Your search", when: "When you press Return (or as you type, if you turn suggestions on)", to: "Your search engine. DuckDuckGo by default." },
     { what: "Files you download", when: "When you download them", to: "The site they come from. Saved to your Downloads folder." },
     { what: "A video you download", when: "Only when you press Return in Ctrl+Shift+Y's bar", to: "The video's site, asked by yt-dlp on your machine. Nothing of rippl's goes with it: no cookies, no history." },
+    { what: "yt-dlp, ffmpeg and Deno", when: "When the install command runs, or the first time you download a video if they aren't there; yt-dlp checks for its own update at most once a week", to: "GitHub (yt-dlp, Deno, ffmpeg for Windows and Linux) and ffmpeg.martin-riedl.de (ffmpeg for macOS). Plain downloads; nothing about you." },
     { what: "Filter-list updates", when: "First launch, then when older than four days", to: "easylist.to and uBlock Origin's lists: plain requests, no cookies." },
     { what: "Site icons", when: "When a page names its icon", to: "The site itself, as part of loading it." },
     { what: "Anything else", when: "Never", to: "No update check, no phone-home, no favicon service, no safe-browsing lookup." },
