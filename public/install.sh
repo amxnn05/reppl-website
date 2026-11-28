@@ -7,7 +7,7 @@
 # isn't yours to write), one app for Apple silicon and Intel.
 # Linux: installs the Flatpak for you alone (flatpak --user), with GNOME's
 # runtime from Flathub, which brings WebKitGTK.
-# Windows: there's an installer instead, see https://ripplbrowser.web.app.
+# Windows: coming through the Microsoft Store.
 #
 # Then the programs rippl runs for downloading videos (Ctrl+Shift+Y): yt-dlp,
 # ffmpeg (to put picture and sound together) and Deno (yt-dlp needs it for
@@ -153,6 +153,6 @@ case "$(uname -s)" in
     Darwin) install_macos ;;
     Linux) install_linux ;;
     MINGW* | MSYS* | CYGWIN*)
-        fail "on Windows, in PowerShell: irm https://ripplbrowser.web.app/install.ps1 | iex" ;;
+        fail "rippl for Windows is coming through the Microsoft Store; see https://ripplbrowser.web.app" ;;
     *) fail "rippl isn't made for $(uname -s) yet." ;;
 esac

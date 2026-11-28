@@ -17,8 +17,8 @@ export const site = {
 };
 
 export const hero = {
-  badge: "1.0 beta · macOS, Windows and Linux",
-  news: { label: "New: rippl 1.0 beta on macOS and Windows", href: "#download" },
+  badge: "1.0 beta · macOS and Linux",
+  news: { label: "New: rippl 1.0 beta on macOS", href: "#download" },
   line1: "A browser,",
   line2: "shipped as a",
   emphasis: "browser.",
@@ -35,8 +35,8 @@ export type Platform = {
 };
 
 export const platforms: Platform[] = [
-  { name: "macOS", status: "available", detail: "Apple silicon and Intel · .dmg", href: "https://github.com/amxnn05/rippl/releases/latest/download/rippl-macos-universal.dmg" },
-  { name: "Windows", status: "available", detail: "Windows 10 and 11 · installer", href: "https://github.com/amxnn05/rippl/releases/latest/download/rippl-windows-x64-setup.exe" },
+  { name: "macOS", status: "available", detail: "Apple silicon and Intel · with the command above" },
+  { name: "Windows", status: "soon", detail: "Coming through the Microsoft Store" },
   { name: "Linux", status: "available", detail: "Flatpak · Arch · from source", href: "https://github.com/amxnn05/rippl/releases/latest/download/rippl-linux-x86_64.flatpak" },
   { name: "Android", status: "soon", detail: "In the works" },
 ];
@@ -126,10 +126,9 @@ export const privacy = {
 
 export const install = {
   title: "Get rippl.",
-  note: "rippl is in beta on every system: expect rough edges, and tell us what breaks. One line installs rippl, and yt-dlp, ffmpeg and Deno for downloading videos.",
+  note: "rippl is in beta: expect rough edges, and tell us what breaks. In a terminal, one line installs rippl, and yt-dlp, ffmpeg and Deno for downloading videos. Windows is coming through the Microsoft Store.",
   commands: [
     { label: "macOS · Linux", command: "curl -fsSL https://ripplbrowser.web.app/install.sh | sh" },
-    { label: "Windows · PowerShell", command: "irm https://ripplbrowser.web.app/install.ps1 | iex" },
   ],
 };
 
@@ -174,11 +173,12 @@ export const roadmapPage = {
     { title: "Shipping", text: "Logo, desktop entry, AppStream, default browser, links from other apps, install script, Arch and Flatpak packages, a welcome page." },
     { title: "Videos", text: "Ctrl+Shift+Y, paste a link, Return: the highest resolution and frame rate, as .mp4, through yt-dlp, with pause, resume and cancel." },
     { title: "Polish", text: "One site's tabs as one row (Ctrl+Alt+G), Shield off for a site in a moment, split views kept across restarts, the web cache kept under 512 MB." },
-    { title: "Everywhere (1.0 beta)", text: "macOS on the system's WebKit, Windows on WebView2, one install command on each that brings yt-dlp, ffmpeg and Deno too." },
+    { title: "macOS (1.0 beta)", text: "rippl on the Mac's own WebKit, installed with one command that brings yt-dlp, ffmpeg and Deno too." },
   ],
   next: [
     { title: "The rest on macOS and Windows", text: "Peek, reading mode, hiding elements, saved passwords, the AI add-on, sync, more windows: what Linux has, there too." },
-    { title: "Signed builds", text: "Signed by Apple and Microsoft, so a download from the browser opens without a warning." },
+    { title: "Windows", text: "rippl on WebView2, through the Microsoft Store, signed so Windows lets it run." },
+    { title: "A signed Mac app", text: "Signed by Apple, as a download from the browser as well as the command." },
     { title: "Fingerprinting defences", text: "rippl's own, on top of what WebKit already does." },
     { title: "Sleeping tabs across restarts", text: "Tabs that come back with their history without loading first." },
     { title: "More from the video bar", text: "A quality picker, subtitles and playlists." },

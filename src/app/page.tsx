@@ -254,6 +254,8 @@ export default function Home() {
                     <a href={p.href} className="btn btn-small">
                       Download <Arrow />
                     </a>
+                  ) : p.status === "available" ? (
+                    <span className="soon mono">Command above</span>
                   ) : (
                     <span className="soon mono">Soon</span>
                   )}

@@ -55,7 +55,7 @@ export function Footer({ base = "" }: { base?: string }) {
           <span>
             © {site.year} {site.name}
           </span>
-          <span className="hide-sm">For macOS, Windows and Linux</span>
+          <span className="hide-sm">For macOS and Linux</span>
           <span>v{site.version}</span>
         </div>
       </div>
